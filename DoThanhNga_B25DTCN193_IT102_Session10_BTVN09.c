@@ -1,65 +1,35 @@
 #include <stdio.h>
-#include <string.h>
-
-struct Product {
-    int id;            // Mã sản phẩm
-    char name[50];     // Tên sản phẩm
-    float price;       // Giá bán
-};
 int main() {
-    int n, i, j;
+    int n, i, j, id, temp;
     printf("Nhap so luong san pham: ");
     scanf("%d", &n);
-    struct Product products[n];
+    int price[n];
+    printf("Nhap gia cac san pham:\n");
     for (i = 0; i < n; i++) {
-        printf("\nNhap san pham thu %d:\n", i + 1);
-        printf("Ma san pham: ");
-        scanf("%d", &products[i].id);
-        getchar(); 
-        printf("Ten san pham: ");
-        fgets(products[i].name, sizeof(products[i].name), stdin);
-        products[i].name[strcspn(products[i].name, "\n")] = '\0';
-
-        printf("Gia ban: ");
-        scanf("%f", &products[i].price);
+        scanf("%d", &price[i]);
     }
-    // Sap xep theo gia ban – Bubble Sort
+    printf("Nhap ma ID san pham can tim: ");
+    scanf("%d", &id);
+    // Kiem tra ID hop le
+    if (id >= 0 && id < n) {
+        printf("Gia cua san pham voi ma ID %d: %d\n", id, price[id]);
+    } else {
+        printf("Khong ton tai san pham voi ID %d.\n", id);
+    }
+    // Bubble Sort 
     for (i = 0; i < n - 1; i++) {
         for (j = 0; j < n - 1 - i; j++) {
-            if (products[j].price > products[j + 1].price) {
-                struct Product temp = products[j];
-                products[j] = products[j + 1];
-                products[j + 1] = temp;
+            if (price[j] > price[j + 1]) {
+                temp = price[j];
+                price[j] = price[j + 1];
+                price[j + 1] = temp;
             }
         }
     }
-    printf("\nDanh sach san pham sau khi sap xep theo gia tang dan:\n");
+    printf("Danh sach gia san pham sau khi sap xep: ");
     for (i = 0; i < n; i++) {
-        printf("%d - %s - %.2f\n", products[i].id, products[i].name, products[i].price);
+        printf("%d ", price[i]);
     }
-    // Tim kiem san pham theo ma – Binary Search
-    int searchId;
-    printf("\nNhap ma san pham can tim: ");
-    scanf("%d", &searchId);
-
-    int left = 0, right = n - 1, mid, found = -1;
-
-    while (left <= right) {
-        mid = (left + right) / 2;
-        if (products[mid].id == searchId) {
-            found = mid;
-            break;
-        } else if (products[mid].id < searchId) {
-            left = mid + 1;
-        } else {
-            right = mid - 1;
-        }
-    }
-    if (found != -1) {
-        printf("\nTim thay san pham:\n");
-        printf("ID: %d\nTen: %s\nGia: %.2f\n", products[found].id, products[found].name, products[found].price);
-    } else {
-        printf("\nKhong tim thay san pham co ma %d\n", searchId);
-    }
+    printf("\n");
     return 0;
 }
